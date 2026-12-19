@@ -1,0 +1,4 @@
+include README.md API.md LICENSE NOTICE
+include examples/minimal.py
+include examples/hypotension.py examples/kidney.py examples/gallery.py
+include tests/test_evaluation.py tests/test_plotting.py

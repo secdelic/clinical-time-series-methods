@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinical-dynamic-risk"
+version = "0.1.0rc1"
+description = "Paired ranking and event replay with fixed predictions."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["numpy==2.2.6", "scipy==1.15.3", "scikit-learn==1.7.2"]
+classifiers = ["Private :: Do Not Upload"]
+
+[project.urls]
+Repository = "https://github.com/secdelic/clinical-time-series-methods"
+Documentation = "https://github.com/secdelic/clinical-time-series-methods/blob/v0.1.0-rc.1/ClinicalDynamicRisk/API.md"
+Release = "https://github.com/secdelic/clinical-time-series-methods/releases/tag/v0.1.0-rc.1"
+
+[project.optional-dependencies]
+all = ["matplotlib==3.10.3"]
+plotting = ["matplotlib==3.10.3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["clinical_dynamic_risk", "clinical_dynamic_risk.*"]
+namespaces = false

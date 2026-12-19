@@ -1,0 +1,51 @@
+name: Synthetic checks
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        format: [wheel, sdist]
+    env:
+      MPLBACKEND: Agg
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    defaults:
+      run:
+        shell: bash
+        working-directory: ClinicalDynamicRisk
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Build and install
+        run: |
+          python -m pip install setuptools==80.9.0
+          python -I -c "from setuptools import build_meta as b; b.build_${{ matrix.format }}('dist')"
+          if [[ "${{ matrix.format }}" == wheel ]]; then
+            python -m pip install dist/*.whl
+          else
+            python -m pip install dist/*.tar.gz
+          fi
+          python -m pip check
+      - name: Fixed scores and alarm replay
+        run: |
+          python -I -B examples/minimal.py
+          python -I -B tests/test_evaluation.py
+          python -I -B examples/hypotension.py
+          python -I -B examples/kidney.py
+      - name: Headless plots
+        run: |
+          python -m pip install matplotlib==3.10.3
+          python -m pip check
+          python -I -B tests/test_plotting.py
+          python -I -B examples/gallery.py output
